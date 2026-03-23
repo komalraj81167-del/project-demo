@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelMate AI - Timetable</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fc;
+      color: #333;
+    }
+
+    header {
+      background-color: #2b6777;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #52ab98;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a.active {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #2b6777;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      justify-content: center;
+    }
+
+    input, select, button {
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #52ab98;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #2b6777;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #2b6777;
+      color: white;
+    }
+
+    td {
+      font-size: 14px;
+    }
+
+    .delete-btn {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .delete-btn:hover {
+      background: darkred;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: #2b6777;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📅 HostelMate AI - Timetable</h1>
+    <p>Stay on top of your classes!</p>
+  </header>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="reminders.html">Reminders</a>
+    <a href="timetable.html" class="active">Timetable</a>
+    <a href="mess.html">Mess Menu</a>
+  </nav>
+
+  <div class="container">
+    <h2>📌 Add a Class</h2>
+    <form id="classForm">
+      <input type="text" id="subject" placeholder="Subject" required>
+      <select id="day" required>
+        <option value="">Day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+      </select>
+      <input type="time" id="time" required>
+      <input type="text" id="room" placeholder="Room/Lab">
+      <button type="submit">Add Class</button>
+    </form>
+
+    <h2>📝 Weekly Timetable</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Subject</th>
+          <th>Time</th>
+          <th>Room</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="timetableBody">
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    &copy; 2025 HostelMate AI | Designed for Hostel Students
+  </footer>
+
+  <script>
+    const classForm = document.getElementById("classForm");
+    const timetableBody = document.getElementById("timetableBody");
+
+    classForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const subject = document.getElementById("subject").value;
+      const day = document.getElementById("day").value;
+      const time = document.getElementById("time").value;
+      const room = document.getElementById("room").value;
+
+      if (subject && day && time) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${day}</td>
+          <td>${subject}</td>
+          <td>${time}</td>
+          <td>${room}</td>
+          <td><button class="delete-btn">Delete</button></td>
+        `;
+
+        // delete row
+        row.querySelector(".delete-btn").addEventListener("click", () => {
+          row.remove();
+        });
+
+        timetableBody.appendChild(row);
+
+        classForm.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

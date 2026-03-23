@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelMate AI - Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fc;
+      color: #333;
+    }
+
+    header {
+      background-color: #2b6777;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #52ab98;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .welcome {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      padding: 20px;
+      width: 250px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #2b6777;
+    }
+
+    .card button {
+      background: #52ab98;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .card button:hover {
+      background: #2b6777;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: #2b6777;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style> 
+</head>
+<body>
+
+  <header>
+    <h1>🏫 HostelMate AI</h1>
+    <p>Your Smart Hostel Companion</p>
+  </header>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="reminders.html">Reminders</a>
+    <a href="timetable.html">Timetable</a>
+    <a href="mess.html">Mess Menu</a>
+  </nav>
+
+  <div class="container">
+    <div class="welcome">👋 Welcome, Student! Ready to organize your day?</div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Reminders</h3>
+        <p>Set and manage your daily reminders easily.</p>
+        <button onclick="location.href='reminders.html'">Go</button>
+      </div>
+
+      <div class="card">
+        <h3>Timetable</h3>
+        <p>Keep track of your weekly class schedule.</p>
+        <button onclick="location.href='timetable.html'">Go</button>
+      </div>
+
+      <div class="card">
+        <h3>Mess Menu</h3>
+        <p>Check today’s food menu in your hostel.</p>
+        <button onclick="location.href='mess.html'">Go</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 HostelMate AI | Designed for Hostel Students
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelMate AI</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fc; }
+    header, footer { background: #2b6777; color: white; text-align: center; padding: 15px; }
+    nav { display: flex; justify-content: center; background: #52ab98; padding: 10px; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; cursor: pointer; }
+    nav a:hover, nav a.active { text-decoration: underline; }
+    .section { display: none; padding: 30px; max-width: 900px; margin: auto; }
+    .active-section { display: block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏫 HostelMate AI</h1>
+    <p>Your Smart Hostel Companion</p>
+  </header>
+
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('reminders')">Reminders</a>
+    <a onclick="showSection('timetable')">Timetable</a>
+    <a onclick="showSection('mess')">Mess Menu</a>
+  </nav>
+
+  <!-- Home -->
+  <div id="home" class="section active-section">
+    <h2>👋 Welcome, Student!</h2>
+    <p>Organize your day with HostelMate AI.</p>
+  </div>
+
+  <!-- Reminders -->
+  <div id="reminders" class="section">
+    <h2>⏰ Reminders</h2>
+    <p>[Place your reminders form and list here]</p>
+  </div>
+
+  <!-- Timetable -->
+  <div id="timetable" class="section">
+    <h2>📅 Timetable</h2>
+    <p>[Place your timetable form and table here]</p>
+  </div>
+
+  <!-- Mess Menu -->
+  <div id="mess" class="section">
+    <h2>🍲 Mess Menu</h2>
+    <p>[Place your mess menu form and table here]</p>
+  </div>
+
+  <footer>
+    &copy; 2025 HostelMate AI | Designed for Hostel Students
+  </footer>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active-section"));
+      document.getElementById(sectionId).classList.add("active-section");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelMate AI - Mess Menu</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fc;
+      color: #333;
+    }
+
+    header {
+      background-color: #2b6777;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #52ab98;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a.active {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #2b6777;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    select, input, button {
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin: 5px 0;
+    }
+
+    button {
+      background: #52ab98;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #2b6777;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      margin-top: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #2b6777;
+      color: white;
+    }
+
+    td {
+      font-size: 14px;
+    }
+
+    .delete-btn {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .delete-btn:hover {
+      background: darkred;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: #2b6777;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍲 HostelMate AI - Mess Menu</h1>
+    <p>Check your daily meals easily</p>
+  </header>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="reminders.html">Reminders</a>
+    <a href="timetable.html">Timetable</a>
+    <a href="mess.html" class="active">Mess Menu</a>
+  </nav>
+
+  <div class="container">
+    <h2>📌 Add Menu Item</h2>
+    <form id="menuForm">
+      <select id="day" required>
+        <option value="">Select Day</option>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+      </select>
+      <input type="text" id="meal" placeholder="Meal (Breakfast/Lunch/Dinner)" required>
+      <input type="text" id="item" placeholder="Food Item" required>
+      <button type="submit">Add Item</button>
+    </form>
+
+    <h2>🍛 Weekly Mess Menu</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Meal</th>
+          <th>Food Item</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="menuBody">
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    &copy; 2025 HostelMate AI | Designed for Hostel Students
+  </footer>
+
+  <script>
+    const menuForm = document.getElementById("menuForm");
+    const menuBody = document.getElementById("menuBody");
+
+    menuForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const day = document.getElementById("day").value;
+      const meal = document.getElementById("meal").value;
+      const item = document.getElementById("item").value;
+
+      if (day && meal && item) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${day}</td>
+          <td>${meal}</td>
+          <td>${item}</td>
+          <td><button class="delete-btn">Delete</button></td>
+        `;
+
+        row.querySelector(".delete-btn").addEventListener("click", () => {
+          row.remove();
+        });
+
+        menuBody.appendChild(row);
+
+        menuForm.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

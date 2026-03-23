@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelMate AI - Reminders</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fc;
+      color: #333;
+    }
+
+    header {
+      background-color: #2b6777;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #52ab98;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a.active {
+      text-decoration: underline;
+    }
+
+    .container {
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #2b6777;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+
+    input, textarea, button {
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #52ab98;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #2b6777;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: white;
+      margin-bottom: 10px;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .delete-btn {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: darkred;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: #2b6777;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⏰ HostelMate AI - Reminders</h1>
+    <p>Never miss an important task!</p>
+  </header>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="reminders.html" class="active">Reminders</a>
+    <a href="timetable.html">Timetable</a>
+    <a href="mess.html">Mess Menu</a>
+  </nav>
+
+  <div class="container">
+    <h2>📌 Add a Reminder</h2>
+    <form id="reminderForm">
+      <input type="text" id="title" placeholder="Reminder Title" required>
+      <textarea id="details" placeholder="Details (optional)" rows="3"></textarea>
+      <input type="datetime-local" id="time" required>
+      <button type="submit">Add Reminder</button>
+    </form>
+
+    <h2>📝 Your Reminders</h2>
+    <ul id="reminderList"></ul>
+  </div>
+
+  <footer>
+    &copy; 2025 HostelMate AI | Designed for Hostel Students
+  </footer>
+
+  <script>
+    const reminderForm = document.getElementById("reminderForm");
+    const reminderList = document.getElementById("reminderList");
+
+    reminderForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value;
+      const details = document.getElementById("details").value;
+      const time = document.getElementById("time").value;
+
+      if (title && time) {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div>
+            <strong>${title}</strong><br>
+            <small>${details ? details + "<br>" : ""}⏰ ${time}</small>
+          </div>
+          <button class="delete-btn">Delete</button>
+        `;
+
+        // Delete functionality
+        li.querySelector(".delete-btn").addEventListener("click", () => {
+          li.remove();
+        });
+
+        reminderList.appendChild(li);
+
+        reminderForm.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
